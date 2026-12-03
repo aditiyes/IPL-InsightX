@@ -136,7 +136,7 @@ Interactive API documentation is available at **http://127.0.0.1:8000/docs**.
 
 ```powershell
 docker build -t ipl-insightx .
-docker run --rm -p 8000:8000 ipl-insightx
+docker run --rm -p 8000:10000 ipl-insightx
 ```
 
 The container ingests the raw match files and trains the prediction model automatically during the image build.
