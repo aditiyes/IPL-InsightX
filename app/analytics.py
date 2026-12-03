@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -9,9 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 
 
+@lru_cache(maxsize=1)
 def load_data() -> tuple[pd.DataFrame, pd.DataFrame]:
-    matches = pd.read_csv(PROCESSED / "matches.csv")
-    deliveries = pd.read_csv(PROCESSED / "deliveries.csv")
+    matches = pd.read_csv(
+        PROCESSED / "matches.csv",
+        usecols=[
+            "match_id", "season", "venue", "team_1", "team_2", "winner",
+            "win_by_runs", "win_by_wickets",
+        ],
+    )
+    deliveries = pd.read_csv(
+        PROCESSED / "deliveries.csv",
+        usecols=[
+            "batter", "bowler", "batter_runs", "total_runs", "legal_ball",
+            "credited_wicket", "player_out",
+        ],
+    )
     return matches, deliveries
 
 
