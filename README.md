@@ -15,6 +15,14 @@ uvicorn app.main:app --reload
 
 Open `http://127.0.0.1:8000`.
 
+## Deploy to Render
+
+1. Open the [Render Blueprint deployment page](https://dashboard.render.com/select-repo?type=blueprint).
+2. Connect the GitHub repository `aditiyes/IPL-InsightX`.
+3. Apply the `render.yaml` configuration.
+
+The Docker image ingests Cricsheet data and trains the baseline model during its build.
+
 ## Data
 
 Raw historical match files are sourced from **Cricsheet IPL JSON** (`https://cricsheet.org/`). Cricsheet data is under the Creative Commons Attribution 4.0 license. The project does not fabricate match or player records. Raw and processed data are kept separate.

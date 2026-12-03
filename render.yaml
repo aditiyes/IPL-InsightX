@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: ipl-insightx
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/overview
